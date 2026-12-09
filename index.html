@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Track your income and expenses and see your balance update instantly.">
+  <title>Income &amp; Expense Tracker</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%B0%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1>Income &amp; Expense Tracker</h1>
+      <button type="button" id="theme-toggle" class="btn ghost" aria-pressed="false">Dark mode</button>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="summary" aria-labelledby="summary-heading">
+      <h2 id="summary-heading" class="visually-hidden">Summary</h2>
+      <article class="card balance-card">
+        <h3>Balance</h3>
+        <p id="balance" class="amount">₹0.00</p>
+        <p id="converted" class="converted" aria-live="polite"></p>
+        <div class="currency-row">
+          <label for="currency">Show balance in</label>
+          <select id="currency">
+            <option value="">Select currency</option>
+            <option value="USD">US Dollar (USD)</option>
+            <option value="EUR">Euro (EUR)</option>
+            <option value="GBP">British Pound (GBP)</option>
+            <option value="AED">UAE Dirham (AED)</option>
+            <option value="JPY">Japanese Yen (JPY)</option>
+          </select>
+        </div>
+      </article>
+      <article class="card income-card">
+        <h3>Total income</h3>
+        <p id="total-income" class="amount">₹0.00</p>
+      </article>
+      <article class="card expense-card">
+        <h3>Total expenses</h3>
+        <p id="total-expense" class="amount">₹0.00</p>
+      </article>
+    </section>
+
+    <div class="layout">
+      <div class="side">
+        <section class="card" aria-labelledby="form-title">
+          <h2 id="form-title">Add a transaction</h2>
+          <form id="transaction-form" novalidate>
+            <div class="field">
+              <label for="description">Description</label>
+              <input type="text" id="description" name="description" maxlength="60" placeholder="e.g. Canteen lunch" aria-describedby="description-error" autocomplete="off">
+              <p class="error" id="description-error" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="amount">Amount (₹)</label>
+              <input type="number" id="amount" name="amount" step="0.01" min="0" inputmode="decimal" placeholder="0.00" aria-describedby="amount-error">
+              <p class="error" id="amount-error" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="type">Type</label>
+              <select id="type" name="type" aria-describedby="type-error">
+                <option value="">Select type</option>
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+              </select>
+              <p class="error" id="type-error" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="category">Category</label>
+              <select id="category" name="category" aria-describedby="category-error"></select>
+              <p class="error" id="category-error" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="date">Date</label>
+              <input type="date" id="date" name="date" aria-describedby="date-error">
+              <p class="error" id="date-error" role="alert"></p>
+            </div>
+            <div class="form-actions">
+              <button type="submit" id="submit-btn" class="btn primary">Add transaction</button>
+              <button type="button" id="cancel-btn" class="btn ghost" hidden>Cancel edit</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card" aria-labelledby="chart-heading">
+          <h2 id="chart-heading">Spending by category</h2>
+          <div id="chart" class="chart" aria-live="polite"></div>
+        </section>
+      </div>
+
+      <section class="card list-card" aria-labelledby="list-heading">
+        <div class="list-head">
+          <h2 id="list-heading">Transactions</h2>
+          <button type="button" id="export-btn" class="btn ghost">Export CSV</button>
+        </div>
+        <div class="filters">
+          <div class="field">
+            <label for="search">Search</label>
+            <input type="search" id="search" placeholder="Search description">
+          </div>
+          <div class="field">
+            <label for="filter-type">Type</label>
+            <select id="filter-type">
+              <option value="all">All</option>
+              <option value="income">Income</option>
+              <option value="expense">Expense</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-category">Category</label>
+            <select id="filter-category"></select>
+          </div>
+        </div>
+        <ul id="transaction-list" class="transaction-list"></ul>
+        <p id="empty-state" class="empty-state" hidden></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Built with HTML, CSS and JavaScript. Your data stays in this browser.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
